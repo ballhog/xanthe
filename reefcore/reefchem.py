@@ -11,7 +11,7 @@ try:  # Coeno machine key on every call to Coeno (Coeno sign-in, 2026-10-14); ha
     __import__("sys").path.insert(0, "/opt/reefcore"); import coeno_auth  # noqa: E402,F401
 except Exception:
     pass
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 DATA = Path("/root/reef-lab/data")
@@ -1457,7 +1457,7 @@ def power_summary(now=None, days=14):
             a = max(t, start)
             while a < t2:                         # split the interval at local midnights
                 d = datetime.fromtimestamp(a)
-                nxt = int(datetime(d.year, d.month, d.day).timestamp()) + D
+                nxt = int((datetime(d.year, d.month, d.day) + timedelta(days=1)).timestamp())  # calendar-day step; +86400 loops forever on the 25h DST fall-back day
                 b = min(t2, nxt)
                 day = d.strftime("%Y-%m-%d")
                 perday.setdefault(day, {})
