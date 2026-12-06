@@ -5,7 +5,21 @@ updated: 2026-10-12
 tags: [node-zero, reef-lab, claude-reefer, reef-log, mccrae, reefcore, palomino, nz-home, ghl, hydros]
 ---
 
-# Reef Lab System (rev 2026-10-14)
+# Reef Lab System (rev 2026-12-06)
+
+> **2026-12-06: Xanthe and Coeno are being split** (Corallite project doc *Xanthe and Coeno - the split*).
+> Coeno becomes the instrument (readings, gauges, trends, alerts and the **log of record**); Xanthe keeps the
+> brain (digest, Tank Memory, narrative log, corals and livestock, Brain, Ask). Done so far:
+> - **Maintenance schedule and dosing jugs now live in Coeno** (`/api/maintenance`, `/api/jugs` on the Coeno Pi,
+>   10.0.0.228:8000). Xanthe's `maintenance.md`, `maintenance-log.md` and `recipes.md` jugs were imported 2026-12-06
+>   and are **no longer updated**: the maintenance and recipes pages here show a frozen copy until Xanthe reads Coeno.
+> - **Log from the phone with Coeno's bot (@coeno_bot)**, not the Reef Log bot: "cleaned skimmer cup", "changed 15
+>   gallons", "mixed alk", "mixed 4l mag mix" (↩︎ Undo on each); anything else is kept as a note. The Reef Log bot
+>   keeps the morning digest and questions.
+> - On screen: Coeno's Reef mode (`/reef`) glows a part amber when its task is overdue; tap it for Done / Mixed.
+> - 2026-12-05 fixes here: mccrae's Claude login had expired (no daily log Nov 2 - Dec 4; re-login with `claude
+>   /login`); nz-home's API key had expired (new key `reefcore-nz-home`, expires 2027-11-30); the maintenance "soon"
+>   window now scales with the interval and sensor trips count from the logged time.
 
 > Current system overview. Copies of this file also live in Joe's LifeOS vault
 > (`03-Areas/Reef/Reef Lab System/Reef Lab System rev 2026-10-12.md`) and, once copied by Joe, at the root of
@@ -89,6 +103,7 @@ claude-reefer repo (this guide is its section 0).
 - **Weekly coral photo review (Sunday ~08:30):** every coral with a new photo that week gets a short note in its timeline (colour, polyps, edges, growth vs its previous photo; it says when light or angle make the comparison unreliable). Telegram gets a summary: anything to look at, and which corals need a photo. Same photo, same light and angle each week gives the best comparisons. A photo sent to the bot with the coral id in the caption (`C-012`) counts.
 
 ### Maintenance page (`nz.home.arpa/maintenance`)
+> Moved to Coeno 2026-12-06: this page is a frozen copy. Use Coeno's Reef mode (`/reef`) and @coeno_bot.
 - **The drawing** is the whole plant: 200 upstairs, 320 display, 300 sump with returns, roller, skimmer, heaters, probes, ATO, X10 dosing heads, Trident, lights, and the RO/DI train (sediment, carbon block, membrane, cation, 2× anion, 2× DI, booster pump). Saltwater is dark blue, RO/DI light blue; flow dashes move faster when the GHL sees more flow.
 - **Glows:** blue = running (return pumps from GHL flow, everything else from Hydros power). **Red** = needs you now (overdue task, or a return line under 80% of normal). **Amber** = soon (task due within 7 days, or a dosing jug at 3 days or less). The glow traces the equipment's own outline. Calm screen = nothing needs you.
 - **Tap equipment** to light up its panel; tap again (or tap the panel) for the pop-up.
@@ -103,11 +118,13 @@ claude-reefer repo (this guide is its section 0).
 - `?pulsetest` on the address shows what alert glows look like.
 
 ### Recipes / dosing station (`nz.home.arpa/recipes`)
+> Moved to Coeno 2026-12-06: this page is a frozen copy. Use Coeno's Reef mode (`/reef`) and @coeno_bot.
 - Jugs (Alk, Part C, Calcium, Mg mix), salt and RO/DI barrels with fill levels from the last mix date. Tap a vessel for its recipe card (and the hold-to-log *mixed today* button). The **daily dosing** gauges show what the doses add per day and the Ca:alk balance.
 - **Supplies** button: on hand, use per day (from the recipe and dose rate), days left, order-by date. Red = order now (within shipping time + 2 weeks). Counts come from Telegram (below).
 - Mixing-barrel sensors in the salt card open their history.
 
 ### Telegram (Reef Log bot) and voice
+> 2026-12-06: logging (maintenance, water changes, mixes) moved to Coeno's bot, @coeno_bot. The Reef Log bot keeps the digest and questions.
 - **status** (no "?" needed): instant snapshot of feeds and alerts.
 - Questions: just ask ("how's alk this week"); Claude answers from the report, profile, recipes and logs.
 - Logging: `alk 7.4`, `hand test alk 7.7`, `ca 430 mg 1350`, `changed 20 gallons`, `added 10 gal rodi`, `mixed alk`, `cleaned skimmer`, `replaced filter roll`, `what's due`, `jugs`, coral and livestock lines (`new coral …`, `C-012 par 180`, `new fish …`), photos with a caption. Anything else is noted in today's log and acknowledged.
@@ -283,6 +300,8 @@ range) · water changes · Joe's notes.
 ---
 
 ## 5. Logging from the phone
+
+> 2026-12-06: log with @coeno_bot (Coeno) from now on; the lines below describe the old Reef Log bot path.
 
 **Telegram (Reef Log bot)**, any time:
 
